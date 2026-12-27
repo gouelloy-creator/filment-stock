@@ -1,4 +1,4 @@
-// app.js — Filament Stock iPhone, lot 9
+// app.js — Filament Stock iPhone, version 2 (lot 11)
 // Les écrans et le stockage. Les calculs sont dans noyau.js.
 
 import * as N from './noyau.js';
@@ -9,6 +9,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pluriel = (n, mot, p = mot + 's') => `${n} ${n > 1 ? p : mot}`;
 const dateLongue = d => (d ? new Date(d).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : 'jamais');
+const jourCourt = d => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
 const jour = d => new Date(d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
 const ICONES = {
@@ -111,6 +112,7 @@ function preparer() {
 
 const seuil = () => donnees.base?.restockThresholdGrams ?? 100;
 const bobines = () => [...etat.bobines.values()].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+const aRacheter = b => N.aRacheter(b, seuil());
 const actives = () => bobines().filter(b => !b.archived);
 const machinesActives = () => cat.machines.filter(m => !m.archived);
 const machineDefaut = () => machinesActives().find(m => m.isDefault) ?? machinesActives()[0] ?? cat.machines[0];
@@ -145,10 +147,14 @@ const badge = g => {
 };
 const rond = hex => `<span class="rond" aria-hidden="true">${hex.map(h => `<i style="background:${esc(h)}"></i>`).join('')}</span>`;
 
+/** Ce que le poids seul ne dit pas : marquée à la main, ou déjà commandée. */
+const texteRachat = b => (N.enCommande(b) ? `Commandée${b.orderedAt ? ` le ${jourCourt(b.orderedAt)}` : ''}`
+  : b.restockStatus === 'demande' && !b.archived ? 'Marquée à racheter' : '');
+
 const ligneBobine = (b, action = 'voirBobine') => `
   <button class="ligne" data-a="${action}" data-id="${esc(b.id)}">
     <span class="mini">${dessin(b)}</span>
-    <span class="t"><b>${esc(titre(b))}</b><span class="s">${esc(b.brandName)}</span><span class="s">${esc(b.colorName)}</span></span>
+    <span class="t"><b>${esc(titre(b))}</b><span class="s">${esc(b.brandName)}</span><span class="s">${esc(b.colorName)}</span>${texteRachat(b) ? `<span class="s">${texteRachat(b)}</span>` : ''}</span>
     <span class="d"><b class="chiffres">${N.grammes(b.remainingWeightGrams)}</b>${badge(b.remainingWeightGrams)}</span>
   </button>`;
 
@@ -190,6 +196,13 @@ const listeRaisons = l => (l.length ? `<ul class="raisons">${l.map(r => `<li><b 
 const verdicts = (d, m) => `
   <dl class="infos"><dt>Imprimante</dt><dd>${badgeCompat(d.machine)}</dd>
   <dt>${m.hasFeeder ? 'Chargeur ' + esc(m.feederName) : 'Chargeur'}</dt><dd>${d.chargeur ? badgeCompat(d.chargeur) : 'Aucun'}</dd></dl>`;
+
+// ───────────── Coût ─────────────
+
+const montant = v => (v == null ? 'Non compté' : N.euros(v));
+const blocCout = (c, aide = '') => `<div class="cout chiffres">${c.total == null ? '—' : N.euros(c.total)}</div>
+  <dl class="infos"><dt>Filament</dt><dd>${montant(c.filament)}</dd><dt>Électricité</dt><dd>${montant(c.electricite)}</dd></dl>
+  ${c.manques ? `<p class="petit doux">Coût incomplet : il manque ${esc(c.manques)}.${aide}</p>` : ''}`;
 
 // ───────────── Fenêtres ─────────────
 
@@ -275,14 +288,20 @@ const segments = (action, choix, actuel) => `<div class="segments">${choix.map((
   `<button data-a="${action}" data-id="${id}" aria-pressed="${id === actuel}">${esc(nom)}</button>`).join('')}</div>`;
 
 function listeStock() {
-  const s = seuil();
+  const s = seuil(), cherche = l => (vue.recherche.trim() ? l.filter(b => correspond(b, vue.recherche.trim())) : l);
   let l = vue.filtre === 'archives' ? bobines().filter(b => b.archived)
-    : vue.filtre === 'racheter' ? actives().filter(b => b.remainingWeightGrams < s).sort((a, b) => a.remainingWeightGrams - b.remainingWeightGrams)
+    : vue.filtre === 'racheter' ? actives().filter(aRacheter).sort((a, b) => a.remainingWeightGrams - b.remainingWeightGrams)
     : actives();
-  if (vue.recherche.trim()) l = l.filter(b => correspond(b, vue.recherche.trim()));
+  l = cherche(l);
+  if (vue.filtre === 'racheter') {
+    const c = cherche(bobines().filter(N.enCommande));
+    const liste = l.length ? `<div class="liste">${l.map(b => ligneBobine(b)).join('')}</div>`
+      : `<p class="vide doux">${vue.recherche.trim() ? 'Aucune bobine à racheter ne correspond à cette recherche.' : `Rien à racheter : aucune bobine sous ${N.grammes(s)}, aucune marquée à racheter.`}</p>`;
+    return `${liste}${c.length ? `<h2 style="margin:16px 0 8px">Commandées (${c.length})</h2><div class="liste">${c.map(b => ligneBobine(b)).join('')}</div>` : ''}
+      <p class="petit doux" style="margin-top:12px">Commander, recevoir ou écarter une bobine se fait sur le Mac, page À racheter.</p>`;
+  }
   if (l.length) return `<div class="liste">${l.map(b => ligneBobine(b)).join('')}</div>`;
   if (vue.recherche.trim()) return '<p class="vide doux">Aucune bobine ne correspond à cette recherche.</p>';
-  if (vue.filtre === 'racheter') return `<p class="vide doux">Rien à racheter : aucune bobine sous ${N.grammes(s)}.</p>`;
   if (vue.filtre === 'archives') return '<p class="vide doux">Aucune bobine archivée.</p>';
   return `<div class="carte vide"><span class="mini">${N.dessinBobine(0, ['#8C8C8C'], 'unicolore', 'plastique')}</span>
     <h2>${donnees.base ? 'Aucune bobine en stock' : "Récupère d'abord le stock du Mac"}</h2>
@@ -292,7 +311,7 @@ function listeStock() {
 
 const PAGES = {
   stock() {
-    const a = actives(), n = a.filter(b => b.remainingWeightGrams < seuil()).length;
+    const a = actives(), n = a.filter(aRacheter).length;
     if (!donnees.base && !etat.bobines.size) {
       return `<header><h1>Mon stock</h1></header>${listeStock()}<button class="second" data-a="ajouter">${ic('plus')}Ajouter une bobine sans le Mac</button>`;
     }
@@ -311,12 +330,11 @@ const PAGES = {
   },
 
   historique() {
-    const l = [...etat.consos.values()].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
-    const jours = new Map();
-    for (const c of l) { const j = jour(c.date); jours.set(j, [...(jours.get(j) ?? []), c]); }
-    return `<header><h1>Historique</h1><p class="doux petit">Tout le filament retiré du stock, sur l'iPhone et importé sur le Mac.</p></header>
+    const l = N.historique(donnees, etat), jours = new Map();
+    for (const e of l) { const j = jour(e.date); jours.set(j, [...(jours.get(j) ?? []), e]); }
+    return `<header><h1>Historique</h1><p class="doux petit">Tout le filament retiré du stock, avec son coût estimé.</p></header>
       <button class="principal" data-a="impression">${ic('impression')}Noter une impression</button>
-      ${l.length ? [...jours].map(([j, cs]) => `<section style="display:grid;gap:8px"><h2>${esc(j)}</h2><div class="liste">${cs.map(ligneConso).join('')}</div></section>`).join('')
+      ${l.length ? [...jours].map(([j, cs]) => `<section style="display:grid;gap:8px"><h2>${esc(j)}</h2><div class="liste">${cs.map(ligneImpression).join('')}</div></section>`).join('')
         : '<p class="vide doux">Aucune impression notée pour le moment.</p>'}`;
   },
 
@@ -370,6 +388,21 @@ function ligneConso(c) {
     <b class="chiffres">${c.cancelled ? `<s>−${N.grammes(c.grams)}</s>` : `−${N.grammes(c.grams)}`}</b></button>`;
 }
 
+const nomBobine = (c, b) => (b ? `${titre(b)} · ${b.colorName}` : c.spoolLabel || 'Bobine supprimée');
+const nomImpression = e => e.nom || 'Sans nom';
+const etatImpression = e => [...new Set((e.annulee ? e.lignes : e.actives).map(etatConso))].join(' · ');
+const dureeEtMachine = e => [e.minutes > 0 ? N.duree(e.minutes) : '', cat.machines.find(m => m.id === e.machineId)?.name ?? ''].filter(Boolean).join(' · ');
+
+function ligneImpression(e) {
+  const c = e.lignes[0], n = e.lignes.length, couleurs = e.lignes.flatMap(x => etat.bobines.get(x.spoolId)?.colors ?? []);
+  const g = `−${N.grammes(e.grammes)}`;
+  return `<button class="ligne" data-a="voirConso" data-id="${esc(c.id)}">${couleurs.length ? rond(couleurs.slice(0, 6)) : ''}
+    <span class="t"><b>${esc(nomImpression(e))}</b><span class="s">${esc(n > 1 ? `${n} bobines` : nomBobine(c, etat.bobines.get(c.spoolId)))}</span>
+      ${dureeEtMachine(e) ? `<span class="s">${esc(dureeEtMachine(e))}</span>` : ''}<span class="s">${etatImpression(e)}</span></span>
+    <span class="d"><b class="chiffres">${e.annulee ? `<s>${g}</s>` : g}</b>${e.annulee || e.cout.total == null ? ''
+      : `<span class="chiffres">${N.euros(e.cout.total)}</span>${e.cout.manques ? '<span class="s">incomplet</span>' : ''}`}</span></button>`;
+}
+
 const valeur = (k, v) => {
   if (v == null || v === '') return 'vide';
   if (k === 'remainingWeightGrams') return N.grammes(v);
@@ -386,7 +419,7 @@ const valeur = (k, v) => {
 function texteJournal(l) {
   const c = l.change;
   if (c.type === 'spoolCreate') return 'Bobine ajoutée';
-  if (c.type === 'consumption') return `−${N.grammes(c.grams)}${c.printName ? ` : ${c.printName}` : ''}`;
+  if (c.type === 'consumption') return `−${N.grammes(c.grams)}${c.printName ? ` : ${c.printName}` : ''}${c.durationMinutes ? ` (${N.duree(c.durationMinutes)})` : ''}`;
   if (c.type === 'consumptionCancel') return `Annulation${l.conso ? ` : +${N.grammes(l.conso.removedGrams)}` : ''}`;
   return Object.keys(c.after).filter(k => k !== 'brandId').map(k => `${N.CHAMPS[k]} : ${valeur(k, c.before[k])} → ${valeur(k, c.after[k])}`).join(' ; ');
 }
@@ -433,7 +466,7 @@ function voirBobine(id) {
       ['Renfort', nomDe(cat.renforts, b.reinforcementId)], ['Bobine', nomDe(cat.supports, b.spoolType)], ['Emplacement', b.location],
       ['Prix payé', b.purchasePriceEur == null ? '' : N.euros(b.purchasePriceEur)],
       ['Buse (étiquette)', N.plage(b.nozzleTempMinC, b.nozzleTempMaxC)], ['Plateau (étiquette)', N.plage(b.bedTempMinC, b.bedTempMaxC)],
-      ['Ajoutée le', b.createdAt ? new Date(b.createdAt).toLocaleDateString('fr-FR') : ''], ['Notes', b.notes]
+      ['Ajoutée le', b.createdAt ? new Date(b.createdAt).toLocaleDateString('fr-FR') : ''], ['Rachat', texteRachat(b) || (b.restockStatus === 'ignore' ? 'Ne pas racheter' : aRacheter(b) ? `À racheter (sous ${N.grammes(seuil())})` : '')], ['Notes', b.notes]
     ].filter(x => x[1]);
     const consos = [...etat.consos.values()].filter(c => c.spoolId === id).sort((x, y) => Date.parse(y.date) - Date.parse(x.date));
     return {
@@ -446,6 +479,7 @@ function voirBobine(id) {
           <label class="champ"><span>Autre quantité, en grammes</span><input data-champ="g" inputmode="decimal" autocomplete="off" placeholder="ex. 85,5" value="${esc(saisie.g)}"></label>
           <label class="champ"><span>Nom de l'impression (facultatif)</span><input data-champ="nom" autocomplete="off" placeholder="ex. Support casque" value="${esc(saisie.nom)}"></label>
           <p class="petit doux" id="apres" role="status"></p>
+          <p class="petit doux">Pour noter aussi la durée : page Stock, bouton Impression.</p>
           <button class="principal" data-a="deduire">Enregistrer</button></section>`}
         <div class="duo"><button class="second" data-a="modifier" data-id="${esc(id)}">Modifier</button><button class="second" data-a="dupliquer" data-id="${esc(id)}">Dupliquer</button></div>
         ${d ? `<section class="carte"><h2>${esc(m.name)}</h2>${verdicts(d, m)}<p>${esc(d.conseil)}</p>
@@ -466,6 +500,7 @@ function voirBobine(id) {
     p.textContent = faux ? 'Tape un nombre entre 0,1 et 1 000 g.' : !saisie.g.trim() ? ''
       : g > b.remainingWeightGrams ? `Il ne reste que ${N.grammes(b.remainingWeightGrams)} : la bobine passera à 0 g.`
       : `${N.grammes(b.remainingWeightGrams)} → ${N.grammes(b.remainingWeightGrams - g)}`;
+    if (!faux && g > 0 && b.purchasePriceEur != null) p.textContent += ` (${N.euros(g * b.purchasePriceEur / 1000)} de filament)`;
   };
   f.addEventListener('input', e => { const k = e.target.dataset.champ; if (k) { saisie[k] = e.target.value; montrer(); } });
   f.actions = {
@@ -494,9 +529,13 @@ const confirmerDepassement = async l => {
 
 function impression() {
   if (!actives().length) { question('Aucune bobine', "Il faut d'abord une bobine en stock : importe le fichier du Mac ou ajoute une bobine.", [['OK', true]]); return; }
-  const s = { nom: '', machine: machineDefaut().id, parts: [] };
+  const s = { nom: '', h: '', min: '', machine: machineDefaut().id, parts: [] };
   const f = feuille('Noter une impression', () => ({
     corps: `<label class="champ"><span>Nom de l'impression (facultatif)</span><input data-champ="nom" autocomplete="off" placeholder="ex. Support casque" value="${esc(s.nom)}"></label>
+      <div class="champ"><span>Durée (facultatif)</span><div class="duree">
+        <input data-champ="h" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="Heures" value="${esc(s.h)}"><span>h</span>
+        <input data-champ="min" inputmode="numeric" autocomplete="off" placeholder="00" aria-label="Minutes" value="${esc(s.min)}"><span>min</span></div>
+        <p id="duree" role="status" hidden></p></div>
       <label class="champ"><span>Machine</span><select data-champ="machine">${machinesActives().map(m => `<option value="${esc(m.id)}" ${m.id === s.machine ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select></label>
       ${s.parts.map((p, i) => {
         const b = etat.bobines.get(p.id);
@@ -504,10 +543,27 @@ function impression() {
           <button class="lien danger" data-a="retirerPart" data-id="${i}">Retirer</button></div>
           <label class="champ"><span>Grammes utilisés</span><input data-part="${i}" inputmode="decimal" autocomplete="off" placeholder="ex. 85,5" value="${esc(p.g)}"></label></section>`;
       }).join('')}
-      <button class="second" data-a="choisirPart">${ic('plus')}${s.parts.length ? 'Ajouter une autre bobine' : 'Choisir la bobine'}</button>`,
+      <button class="second" data-a="choisirPart">${ic('plus')}${s.parts.length ? 'Ajouter une autre bobine' : 'Choisir la bobine'}</button>
+      <section class="carte"><h2>Coût estimé</h2><div id="cout" style="display:grid;gap:10px"></div></section>`,
     pied: `<p class="petit centre" id="total" role="status"></p><button class="principal" data-a="noter">Enregistrer</button>`
   }));
+  const minutes = () => N.lireDuree(s.h, s.min);
+  const macSansDuree = () => donnees.base && !donnees.base.features?.includes(N.DUREE_IMPRESSION);
+  const majCout = () => {
+    const parts = s.parts.map(p => ({ grammes: N.lireNombre(p.g), prix: etat.bobines.get(p.id)?.purchasePriceEur ?? null })).filter(p => p.grammes > 0 && p.grammes <= N.POIDS_MAX);
+    const m = minutes(), t = N.tarifs(donnees, s.machine), c = N.calculerCout({ parts, minutes: m ?? 0, ...t });
+    $('#cout', f).innerHTML = parts.length || c.total != null
+      ? blocCout(c, t.puissanceW == null || t.prixKwh == null ? ' La puissance et le prix du kWh se règlent sur le Mac, dans Paramètres.' : '')
+      : '<p class="petit doux">Il se calcule avec les grammes et la durée.</p>';
+    for (const k of ['h', 'min']) $(`[data-champ=${k}]`, f).setAttribute('aria-invalid', String(m == null));
+    const d = $('#duree', f);
+    d.hidden = m === 0 || (m != null && !macSansDuree());
+    d.className = m == null ? 'erreur' : 'petit doux';
+    d.textContent = m == null ? 'Des nombres entiers, avec 59 minutes au maximum.'
+      : "Avant l'envoi, installe le lot 11 sur le Mac et réimporte son stock ici : sinon le Mac gardera les grammes, mais pas la durée.";
+  };
   const total = message => {
+    majCout();
     const g = s.parts.map(p => N.lireNombre(p.g));
     const t = $('#total', f);
     t.className = message ? 'erreur centre' : 'petit centre';
@@ -517,7 +573,8 @@ function impression() {
   f.addEventListener('input', e => {
     const { champ, part } = e.target.dataset;
     if (champ) s[champ] = e.target.value;
-    if (part) { s.parts[part].g = e.target.value; total(); }
+    if (part) s.parts[part].g = e.target.value;
+    if (champ !== 'nom') total();
   });
   f.actions = {
     choisirPart: () => choisirBobine(new Set(s.parts.map(p => p.id)), id => {
@@ -530,8 +587,10 @@ function impression() {
       const l = s.parts.map(p => ({ b: etat.bobines.get(p.id), g: N.lireNombre(p.g) }));
       const faux = l.findIndex(x => !(x.g > 0 && x.g <= N.POIDS_MAX));
       if (faux >= 0) { total('Tape les grammes de chaque bobine, entre 0,1 et 1 000 g.'); $(`[data-part="${faux}"]`, f).focus(); return; }
+      const m = minutes();
+      if (m == null) { total('Durée : des nombres entiers, avec 59 minutes au maximum.'); $('[data-champ=h]', f).focus(); return; }
       if (!await confirmerDepassement(l)) return;
-      if (!await enregistrer(d => N.noterImpression(d, l.map(x => ({ id: x.b.id, grammes: x.g })), s.nom, s.machine))) return;
+      if (!await enregistrer(d => N.noterImpression(d, l.map(x => ({ id: x.b.id, grammes: x.g })), s.nom, s.machine, undefined, m))) return;
       f.close();
       annoncer(`Impression notée : ${N.grammes(l.reduce((a, x) => a + x.g, 0))}`);
     }
@@ -546,17 +605,30 @@ function choisirBobine(exclues, surChoix) {
   f.actions = { prendre: el => { f.close(); surChoix(el.dataset.id); } };
 }
 
+const trouverImpression = id => N.historique(donnees, etat).find(e => e.lignes.some(c => c.id === id));
+
 function voirConso(id) {
   feuille('Impression', () => {
-    const c = etat.consos.get(id);
-    if (!c) return null;
-    const b = etat.bobines.get(c.spoolId), m = cat.machines.find(x => x.id === c.printerId);
-    return { corps: `<section class="carte"><h2>${esc(c.printName || 'Sans nom')}</h2><dl class="infos">
-        <dt>Filament</dt><dd>${N.grammes(c.grams)}</dd>${c.removedGrams !== c.grams ? `<dt>Retiré du stock</dt><dd>${N.grammes(c.removedGrams)}</dd>` : ''}
-        <dt>Bobine</dt><dd>${esc(b ? `${titre(b)} · ${b.brandName} · ${b.colorName}` : 'supprimée')}</dd>
-        ${m ? `<dt>Machine</dt><dd>${esc(m.name)}</dd>` : ''}<dt>Date</dt><dd>${dateLongue(c.date)}</dd><dt>État</dt><dd>${etatConso(c)}</dd></dl></section>
-      ${c.cancelled || !b ? '' : `<button class="second danger" data-a="annulerConso" data-id="${esc(id)}">Annuler cette consommation</button>
-        <p class="petit doux">Les ${N.grammes(c.removedGrams)} reviennent sur la bobine.</p>`}` };
+    const e = trouverImpression(id);
+    if (!e) return null;
+    const m = cat.machines.find(x => x.id === e.machineId), surMac = e.lignes.every(c => c.surMac);
+    const rendables = e.actives.filter(c => etat.bobines.has(c.spoolId));
+    const lignes = e.lignes.map(c => {
+      const b = etat.bobines.get(c.spoolId), g = N.grammes(c.grams);
+      return `<div class="ligne">${b ? rond(b.colors) : ''}<span class="t"><b>${esc(nomBobine(c, b))}</b>${b ? `<span class="s">${esc(b.brandName)}</span>` : ''}
+        ${c.removedGrams !== c.grams ? `<span class="s">Retiré du stock : ${N.grammes(c.removedGrams)}</span>` : ''}${c.cancelled && !e.annulee ? '<span class="s">Annulée</span>' : ''}</span>
+        <b class="chiffres">${c.cancelled ? `<s>${g}</s>` : g}</b></div>`;
+    }).join('');
+    const resultat = { reussie: 'Réussie', defauts: 'Avec défauts', ratee: 'Ratée' }[e.resultat];
+    return { corps: `<section class="carte"><h2>${esc(nomImpression(e))}</h2><dl class="infos">
+        <dt>Filament</dt><dd>${N.grammes(e.grammes)}</dd><dt>Durée</dt><dd>${e.minutes > 0 ? N.duree(e.minutes) : 'Non renseignée'}</dd>
+        ${m ? `<dt>Machine</dt><dd>${esc(m.name)}</dd>` : ''}<dt>Date</dt><dd>${dateLongue(e.date)}</dd>
+        ${resultat && !e.annulee ? `<dt>Résultat</dt><dd>${resultat}</dd>` : ''}<dt>État</dt><dd>${etatImpression(e)}</dd>
+        ${e.notes ? `<dt>Notes</dt><dd>${esc(e.notes)}</dd>` : ''}</dl></section>
+      ${e.annulee ? '' : `<section class="carte"><h2>Coût estimé</h2>${blocCout(e.cout, surMac ? " Tu peux la compléter sur le Mac, dans l'Historique." : '')}</section>`}
+      <section style="display:grid;gap:8px"><h2>${e.lignes.length > 1 ? 'Bobines' : 'Bobine'}</h2><div class="liste">${lignes}</div></section>
+      ${rendables.length ? `<button class="second danger" data-a="annulerConso" data-id="${esc(id)}">Annuler cette impression</button>
+        <p class="petit doux">${rendables.length > 1 ? 'Les grammes reviennent sur chaque bobine.' : `Les ${N.grammes(rendables[0].removedGrams)} reviennent sur la bobine.`}</p>` : ''}` };
   }, { vivante: true });
 }
 
@@ -948,10 +1020,10 @@ const ACTIONS = {
     if (await enregistrer(x => N.modifierBobine(x, b.id, { archived: !b.archived }))) { d.close(); annoncer(b.archived ? 'Bobine remise en stock' : 'Bobine archivée'); }
   },
   annulerConso: async el => {
-    const c = etat.consos.get(el.dataset.id), d = el.closest('dialog');
-    const dejaEnvoyee = c.surMac || c.entree.envoye;
-    if (!await question('Annuler cette consommation ?', `${N.grammes(c.removedGrams)} reviennent sur la bobine.${dejaEnvoyee ? ' Le Mac la verra au prochain envoi.' : ''}`, [['Annuler la consommation', true], ['Ne rien changer', false]])) return;
-    if (await enregistrer(x => (dejaEnvoyee ? N.annulerConso(x, c.id) : N.effacer(x, c.id)))) { if (d.open) d.close(); annoncer('Consommation annulée'); }
+    const d = el.closest('dialog'), l = trouverImpression(el.dataset.id).actives.filter(c => etat.bobines.has(c.spoolId));
+    const g = N.grammes(l.reduce((s, c) => s + c.removedGrams, 0)), dejaEnvoyee = l.some(c => c.surMac || c.entree.envoye);
+    if (!await question('Annuler cette impression ?', `${g} reviennent sur ${l.length > 1 ? `les ${l.length} bobines` : 'la bobine'}.${dejaEnvoyee ? ' Le Mac le verra au prochain envoi.' : ''}`, [["Annuler l'impression", true], ['Ne rien changer', false]])) return;
+    if (await enregistrer(x => N.annulerImpression(x, l.map(c => c.id)))) { if (d.open) d.close(); annoncer('Impression annulée'); }
   },
   effacer: async el => {
     const e = donnees.journal.find(x => x.change.id === el.dataset.id);

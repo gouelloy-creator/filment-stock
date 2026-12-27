@@ -3,7 +3,7 @@
 // À CHAQUE nouvelle version : changer VERSION ici ET dans noyau.js, sinon l'iPhone garde l'ancienne.
 // Les bobines ne sont pas ici : elles sont dans la base de l'iPhone et ne sont jamais touchées.
 
-const VERSION = '1.0';
+const VERSION = '2.0';
 const CACHE = 'filament-stock-' + VERSION;
 const FICHIERS = [
   './', 'index.html', 'style.css', 'noyau.js', 'app.js', 'manifest.webmanifest',

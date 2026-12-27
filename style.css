@@ -159,6 +159,8 @@ dialog.question .boutons { display: grid; gap: 8px; }
 .vedette .poids { font-size: 34px; font-weight: 800; line-height: 1.05; }
 .quantites { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .quantites .puce { padding: 0; text-align: center; min-height: 48px; border-radius: 14px; font-size: 17px; }
+.duree { display: grid; grid-template-columns: 1fr auto 1fr auto; align-items: center; gap: 8px; }
+.cout { font-size: 30px; font-weight: 800; line-height: 1.05; }
 .avec-unite { display: flex; align-items: center; gap: 8px; }
 .nuances { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 12px 8px; }
 .nuances button { display: grid; gap: 4px; justify-items: center; align-content: start; font-size: 13px; line-height: 1.2; text-align: center; min-height: 76px; }

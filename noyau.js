@@ -1,15 +1,18 @@
-// noyau.js — Filament Stock iPhone, lot 9
-// Le « cerveau » : nombres, journal des changements, fichiers d'échange, compatibilité, nuancier.
+// noyau.js — Filament Stock iPhone, version 2 (lot 11)
+// Le « cerveau » : nombres, journal des changements, fichiers d'échange, coûts, rachat,
+// compatibilité, nuancier.
 // Aucun affichage et aucun accès au stockage ici. Les règles sont les mêmes que sur le Mac
-// (AnalyseEchange.swift, Compatibilite.swift, NuancierCouleurs.swift).
+// (AnalyseEchange, Couts, Rachat, Compatibilite et NuancierCouleurs.swift).
 // Les clés des fichiers (spools, changes…) ne doivent JAMAIS être renommées.
 
-export const VERSION = '1.0';
+export const VERSION = '2.0';
 export const FORMAT_ECHANGE = 'filament-stock-echange';
 export const FORMAT_SAUVEGARDE = 'filament-stock-sauvegarde';
 export const FORMAT_VERSION = 1;
 export const POIDS_MAX = 1000;
 export const ID_KOBRA = 'kobra-s1-combo';
+/** Annoncé par le Mac à partir du lot 11 : il sait enregistrer la durée d'une impression. */
+export const DUREE_IMPRESSION = 'printDuration';
 
 // ───────────── Nombres (virgule ou point) ─────────────
 
@@ -127,7 +130,15 @@ export function rejouer(donnees) {
     const b = bobines.get(id);
     l.avant = b ?? null;
     l.bobineId = id;
-    const garder = n => { bobines.set(id, n); l.apres = n; };
+    const seuil = donnees.base?.restockThresholdGrams ?? 100;
+    const garder = n => {
+      // Même règle que le Mac : une bobine « à ne pas racheter » remplie à la main est de nouveau surveillée.
+      if (b?.restockStatus === 'ignore' && b.remainingWeightGrams < seuil && n.remainingWeightGrams >= seuil) {
+        n = { ...n, restockStatus: null };
+      }
+      bobines.set(id, n);
+      l.apres = n;
+    };
     if (c.type === 'spoolCreate') {
       if (b) l.probleme = 'Cette bobine est déjà dans le stock.';
       else garder(completer(c.spool));
@@ -140,6 +151,7 @@ export function rejouer(donnees) {
         consos.set(c.id, {
           id: c.id, spoolId: id, grams: c.grams, removedGrams: retires, printName: c.printName ?? '',
           printerId: c.printerId ?? '', date: c.date, source: 'iphone', cancelled: false,
+          printJobId: c.printJobId ?? null, durationMinutes: c.durationMinutes ?? 0,
           surMac: false, entree: e
         });
       }
@@ -194,12 +206,16 @@ export function modifierBobine(donnees, id, fiche, maintenant) {
   return ajouter(donnees, { type: 'spoolUpdate', spoolId: id, before, after }, maintenant);
 }
 
-/** Une impression : une consommation par bobine. parts = [{ id, grammes }] */
-export function noterImpression(donnees, parts, nom, machineId, maintenant) {
+/**
+ * Une impression : une consommation par bobine. parts = [{ id, grammes }]
+ * Avec une durée, les consommations portent le même printJobId : le Mac n'en fait qu'une impression.
+ */
+export function noterImpression(donnees, parts, nom, machineId, maintenant, minutes = 0) {
   let d = donnees;
+  const impression = minutes > 0 ? { printJobId: nouvelId(), durationMinutes: minutes } : {};
   for (const p of parts) {
     if (!(p.grammes > 0 && p.grammes <= POIDS_MAX)) throw new Error('Quantité incorrecte.');
-    const champs = { type: 'consumption', spoolId: p.id, grams: p.grammes, printName: nom.trim() };
+    const champs = { type: 'consumption', spoolId: p.id, grams: p.grammes, printName: nom.trim(), ...impression };
     if (machineId) champs.printerId = machineId;
     d = ajouter(d, champs, maintenant);
   }
@@ -208,6 +224,16 @@ export function noterImpression(donnees, parts, nom, machineId, maintenant) {
 
 export const annulerConso = (donnees, id, maintenant) =>
   ajouter(donnees, { type: 'consumptionCancel', consumptionId: id }, maintenant);
+
+/** Annule toute une impression : efface ce qui n'est pas encore parti, annule le reste auprès du Mac. */
+export function annulerImpression(donnees, ids, maintenant) {
+  let d = donnees;
+  for (const id of ids) {
+    const e = d.journal.find(x => x.change.id === id);
+    d = e && !e.envoye ? effacer(d, id) : annulerConso(d, id, maintenant);
+  }
+  return d;
+}
 
 /**
  * Efface un changement PAS ENCORE ENVOYÉ. Effacer un ajout de bobine efface aussi ce qui suit
@@ -278,7 +304,7 @@ export function lireFichierMac(texte) {
   return {
     createdAt: f.createdAt,
     base: {
-      ...s,
+      ...s, features: Array.isArray(f.features) ? f.features : [],
       spools: s.spools.map(completer),
       consumptions: (s.consumptions ?? []).map(c => ({ ...c, id: cle(c.id), spoolId: cle(c.spoolId) })),
       processedChanges: (s.processedChanges ?? []).map(p => ({ ...p, id: cle(p.id) })),
@@ -302,6 +328,97 @@ export function recevoir(donnees, fichier, maintenant = new Date()) {
     donnees: { ...donnees, base: fichier.base, baseDate: fichier.createdAt, recuLe: maintenant.toISOString(), journal: restants },
     acceptes, refuses, restants
   };
+}
+
+// ───────────── Rachat (mêmes règles que Rachat.swift) ─────────────
+// restockStatus : 'demande', 'commandee' ou 'ignore' ; absent = automatique, selon le seuil.
+// L'iPhone affiche cet état, il se change sur le Mac.
+
+export function aRacheter(b, seuil) {
+  if (b.archived || b.restockStatus === 'commandee' || b.restockStatus === 'ignore') return false;
+  return b.restockStatus === 'demande' || b.remainingWeightGrams < seuil;
+}
+/** Même archivée : une commande en cours ne doit pas disparaître. */
+export const enCommande = b => b.restockStatus === 'commandee';
+
+// ───────────── Coûts (mêmes règles que Couts.swift) ─────────────
+// Filament = grammes × prix de la bobine de 1 kg ÷ 1 000 ; électricité = heures × kW × prix du kWh.
+// Une donnée inconnue n'est jamais inventée : le coût est alors annoncé « incomplet ».
+
+const centimes = v => Math.round(v * 100) / 100;
+
+/** 260 -> « 4 h 20 », 45 -> « 45 min » */
+export function duree(minutes) {
+  const h = Math.floor(minutes / 60), m = minutes % 60;
+  return h === 0 ? `${m}\u00a0min` : m === 0 ? `${h}\u00a0h` : `${h}\u00a0h\u00a0${String(m).padStart(2, '0')}`;
+}
+
+/** Heures et minutes tapées -> minutes. 0 si rien n'est tapé, null si c'est incorrect. */
+export function lireDuree(heures, minutes) {
+  const entier = (t, max) => {
+    const s = String(t ?? '').trim();
+    if (!s) return 0;
+    return /^\d+$/.test(s) && Number(s) <= max ? Number(s) : null;
+  };
+  const h = entier(heures, 999), m = entier(minutes, 59);
+  return h == null || m == null ? null : h * 60 + m;
+}
+
+/** parts = [{ grammes, prix }], prix null = inconnu. Montant null = aucune donnée pour le calculer. */
+export function calculerCout({ parts, minutes, puissanceW, prixKwh }) {
+  const connues = parts.filter(p => p.prix != null), sansPrix = parts.length - connues.length;
+  const filament = connues.length ? connues.reduce((t, p) => t + p.grammes * p.prix / 1000, 0) : null;
+  const electricite = minutes > 0 && puissanceW != null && prixKwh != null
+    ? minutes / 60 * puissanceW / 1000 * prixKwh : null;
+  const l = [];
+  if (sansPrix) l.push(sansPrix > 1 ? `le prix de ${sansPrix} bobines` : parts.length > 1 ? "le prix d'une bobine" : 'le prix de la bobine');
+  if (!(minutes > 0)) l.push('la durée');
+  if (puissanceW == null) l.push('la puissance de la machine');
+  if (prixKwh == null) l.push('le prix du kWh');
+  return {
+    filament, electricite,
+    // Somme des deux montants arrondis : le total affiché tombe toujours juste.
+    total: filament == null && electricite == null ? null : centimes(filament ?? 0) + centimes(electricite ?? 0),
+    manques: l.length > 1 ? `${l.slice(0, -1).join(', ')} et ${l.at(-1)}` : l[0] ?? null
+  };
+}
+
+/** Tarifs actuels, reçus du Mac. */
+export const tarifs = (donnees, machineId) => ({
+  puissanceW: donnees.base?.printers?.find(m => m.id === machineId)?.averagePowerW ?? null,
+  prixKwh: donnees.base?.electricityPriceEurPerKwh ?? null
+});
+
+/** L'historique : une entrée par impression, même avec plusieurs bobines. La plus récente d'abord. */
+export function historique(donnees, etat) {
+  const jobs = new Map((donnees.base?.printJobs ?? []).map(j => [cle(j.id), j]));
+  const meme = (a, b) => a.source === 'iphone' && b.source === 'iphone' && a.printName === b.printName
+    && a.printerId === b.printerId && a.spoolId !== b.spoolId && Date.parse(b.date) - Date.parse(a.date) < 500;
+  const parImpression = new Map(), seules = [];
+  const triees = [...etat.consos.values()].sort((a, b) => Date.parse(a.date) - Date.parse(b.date) || (a.id < b.id ? -1 : 1));
+  for (const c of triees) {
+    const id = cle(c.printJobId), derniere = seules.at(-1);
+    if (id && (jobs.has(id) || c.durationMinutes > 0)) parImpression.set(id, [...(parImpression.get(id) ?? []), c]);
+    else if (derniere && meme(derniere.at(-1), c)) derniere.push(c);
+    else seules.push([c]);
+  }
+  const entree = (lignes, job) => {
+    const actives = lignes.filter(c => !c.cancelled), c = lignes[0];
+    const machineId = job?.printerId ?? c.printerId ?? '', minutes = job?.durationMinutes ?? c.durationMinutes ?? 0;
+    // Impression déjà sur le Mac : ses tarifs du jour. Sinon les tarifs actuels.
+    const t = job ? { puissanceW: job.averagePowerW ?? null, prixKwh: job.electricityPriceEurPerKwh ?? null } : tarifs(donnees, machineId);
+    return {
+      id: job ? cle(job.id) : c.id, nom: job?.name ?? c.printName ?? '', date: job?.date ?? c.date, notes: job?.notes ?? '',
+      resultat: job?.result ?? null, machineId, minutes, lignes, actives, annulee: !actives.length,
+      grammes: (actives.length ? actives : lignes).reduce((s, x) => s + x.grams, 0),
+      cout: calculerCout({
+        parts: actives.map(x => ({ grammes: x.grams, prix: x.spoolPriceEur ?? etat.bobines.get(x.spoolId)?.purchasePriceEur ?? null })),
+        minutes, ...t
+      })
+    };
+  };
+  return [...[...parImpression].map(([id, l]) => entree(l, jobs.get(id))), ...seules.map(l => entree(l, null))]
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date) || (a.id < b.id ? 1 : -1));
 }
 
 // ───────────── Marques ─────────────

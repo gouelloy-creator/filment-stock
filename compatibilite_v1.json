@@ -1,0 +1,238 @@
+{
+  "catalogue": "compatibilité",
+  "version": 1,
+  "dateSource": "2026-12-22",
+  "notes": [
+    "Réglages GÉNÉRIQUES par famille, indicatifs : la fiche du filament exact fait foi.",
+    "Une famille absente de reglages = température non renseignée (aucune source sûre).",
+    "La matrice de la Kobra S1 est dans matieres_v1.json (compatKobraS1)."
+  ],
+  "sources": [
+    "https://wiki.bambulab.com/en/general/filament-guide-material-table",
+    "https://www.orcaslicer.com/wiki/material_settings/filament/material_temperatures",
+    "https://help.prusa3d.com/article/material-table_2324",
+    "https://help.prusa3d.com/article/pei-ultem_725809",
+    "https://help.prusa3d.com/article/psu-polysulfone_788046",
+    "https://wiki.polymaker.com/polymaker-products/polymaker-filaments/specialty-filament/polysmooth-tm-pvb",
+    "https://fiberlogy.com/en/fiberlogy-filaments/pctg/",
+    "https://facfox.com/docs/?p=163993",
+    "https://store.anycubic.com/collections/3d-printers/products/kobra-s1-combo",
+    "https://uk.anycubic.com/pages/kobra-s1-max-combo-new-arrival"
+  ],
+  "machineDepart": {
+    "id": "kobra-s1-combo",
+    "nom": "Anycubic Kobra S1 Combo",
+    "technologie": "FDM / CoreXY",
+    "enceinteFermee": true,
+    "largeurMm": 250,
+    "profondeurMm": 250,
+    "hauteurMm": 250,
+    "buseMaxC": 320,
+    "plateauMaxC": 120,
+    "buseMm": 0.4,
+    "buseResistante": false,
+    "chargeur": true,
+    "chargeurNom": "ACE Pro",
+    "chargeurSechageMaxC": 55
+  },
+  "finitionsAbrasives": [
+    "glow-phosphorescent"
+  ],
+  "motsAbrasifs": [
+    "CF",
+    "GF",
+    "AF",
+    "GLOW",
+    "CARBON",
+    "CARBONE"
+  ],
+  "reglages": {
+    "pla": {
+      "buseMin": 190,
+      "buseMax": 240,
+      "plateauMin": 45,
+      "plateauMax": 65,
+      "enceinteConseillee": false,
+      "source": "Bambu Lab",
+      "sechageC": 55,
+      "sechageH": 8
+    },
+    "petg": {
+      "buseMin": 240,
+      "buseMax": 270,
+      "plateauMin": 60,
+      "plateauMax": 80,
+      "enceinteConseillee": false,
+      "source": "Bambu Lab",
+      "sechageC": 70,
+      "sechageH": 8
+    },
+    "abs": {
+      "buseMin": 230,
+      "buseMax": 250,
+      "plateauMin": 90,
+      "plateauMax": 100,
+      "enceinteConseillee": true,
+      "source": "OrcaSlicer ; séchage : Bambu Lab",
+      "sechageC": 80,
+      "sechageH": 8
+    },
+    "asa": {
+      "buseMin": 240,
+      "buseMax": 260,
+      "plateauMin": 90,
+      "plateauMax": 100,
+      "enceinteConseillee": true,
+      "source": "OrcaSlicer ; séchage : Bambu Lab",
+      "sechageC": 80,
+      "sechageH": 8
+    },
+    "pvb": {
+      "buseMin": 190,
+      "buseMax": 220,
+      "plateauMin": 25,
+      "plateauMax": 70,
+      "enceinteConseillee": false,
+      "source": "Polymaker (PolySmooth)",
+      "sechageC": 50,
+      "sechageH": 12
+    },
+    "hips": {
+      "buseMin": 220,
+      "buseMax": 250,
+      "plateauMin": 90,
+      "plateauMax": 110,
+      "enceinteConseillee": false,
+      "source": "OrcaSlicer"
+    },
+    "cpe": {
+      "buseMin": 275,
+      "buseMax": 275,
+      "plateauMin": 90,
+      "plateauMax": 110,
+      "enceinteConseillee": false,
+      "source": "Prusa"
+    },
+    "pctg": {
+      "buseMin": 250,
+      "buseMax": 270,
+      "plateauMin": 90,
+      "plateauMax": 110,
+      "enceinteConseillee": false,
+      "source": "Fiberlogy"
+    },
+    "tpu": {
+      "buseMin": 220,
+      "buseMax": 245,
+      "plateauMin": 40,
+      "plateauMax": 60,
+      "enceinteConseillee": false,
+      "source": "OrcaSlicer ; séchage : Bambu Lab",
+      "sechageC": 70,
+      "sechageH": 8
+    },
+    "pa": {
+      "buseMin": 260,
+      "buseMax": 290,
+      "plateauMin": 100,
+      "plateauMax": 120,
+      "enceinteConseillee": true,
+      "source": "Bambu Lab",
+      "sechageC": 80,
+      "sechageH": 12
+    },
+    "pc": {
+      "buseMin": 270,
+      "buseMax": 310,
+      "plateauMin": 100,
+      "plateauMax": 120,
+      "enceinteConseillee": true,
+      "source": "OrcaSlicer ; séchage : Bambu Lab",
+      "sechageC": 80,
+      "sechageH": 8
+    },
+    "pc-abs": {
+      "buseMin": 260,
+      "buseMax": 280,
+      "plateauMin": 95,
+      "plateauMax": 110,
+      "enceinteConseillee": true,
+      "source": "OrcaSlicer"
+    },
+    "pp": {
+      "buseMin": 220,
+      "buseMax": 270,
+      "plateauMin": 80,
+      "plateauMax": 105,
+      "enceinteConseillee": true,
+      "source": "OrcaSlicer"
+    },
+    "pom": {
+      "buseMin": 210,
+      "buseMax": 240,
+      "plateauMin": 100,
+      "plateauMax": 130,
+      "enceinteConseillee": false,
+      "source": "OrcaSlicer"
+    },
+    "ppa": {
+      "buseMin": 285,
+      "buseMax": 320,
+      "plateauMin": 100,
+      "plateauMax": 120,
+      "enceinteConseillee": true,
+      "source": "Bambu Lab (PPA chargé)"
+    },
+    "pps": {
+      "buseMin": 285,
+      "buseMax": 330,
+      "plateauMin": 100,
+      "plateauMax": 120,
+      "enceinteConseillee": true,
+      "source": "Bambu Lab"
+    },
+    "pei": {
+      "buseMin": 370,
+      "buseMax": 420,
+      "plateauMin": 150,
+      "plateauMax": 155,
+      "enceinteConseillee": true,
+      "source": "Prusa"
+    },
+    "peek": {
+      "buseMin": 360,
+      "buseMax": 450,
+      "plateauMin": 120,
+      "enceinteConseillee": true,
+      "source": "FacFox / AMFG"
+    },
+    "ppsu": {
+      "buseMin": 360,
+      "buseMax": 400,
+      "plateauMin": 140,
+      "plateauMax": 155,
+      "enceinteConseillee": true,
+      "source": "Prusa (PSU)"
+    },
+    "pva": {
+      "buseMin": 190,
+      "buseMax": 240,
+      "plateauMin": 45,
+      "plateauMax": 65,
+      "enceinteConseillee": false,
+      "source": "Bambu Lab",
+      "sechageC": 55,
+      "sechageH": 8
+    },
+    "bvoh": {
+      "buseMin": 190,
+      "buseMax": 240,
+      "plateauMin": 45,
+      "plateauMax": 65,
+      "enceinteConseillee": false,
+      "source": "Bambu Lab",
+      "sechageC": 55,
+      "sechageH": 8
+    }
+  }
+}

@@ -1,0 +1,1961 @@
+{
+  "catalogue": "marques",
+  "version": 1,
+  "dateSource": "2026-12-20",
+  "notes": [
+    "statut : catalogue_initial (liste SimplyPrint), a_verifier (repere sur Amazon FR),",
+    "gamme (rattachee a une marque parente via parentId, comptee avec la parente dans le KPI Marques),",
+    "ajout_utilisateur et archivee sont reserves aux ajouts faits dans l'appli.",
+    "Les alias servent a la recherche et ne creent jamais une marque en double."
+  ],
+  "marques": [
+    {
+      "id": "123-3d",
+      "nom": "123-3D",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "22-network",
+      "nom": "22 Network",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "3d-fila",
+      "nom": "3D Fila",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "3d-fuel",
+      "nom": "3D Fuel",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "3d-printing-canada",
+      "nom": "3D Printing Canada",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "3de",
+      "nom": "3DE",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "3dfox",
+      "nom": "3DFOX",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "3dhojor",
+      "nom": "3DHoJor",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "3djake",
+      "nom": "3DJAKE",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "3dpower",
+      "nom": "3DPower",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "3dxtech",
+      "nom": "3DXTech",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "4d-lab",
+      "nom": "4D-Lab",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "aceaddity",
+      "nom": "Aceaddity",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "acesay",
+      "nom": "ACESAY",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "add-north",
+      "nom": "Add-North",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "alzament",
+      "nom": "Alzament",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "amazonbasics",
+      "nom": "AmazonBasics",
+      "alias": [
+        "Amazon Basics"
+      ],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "ambrosia",
+      "nom": "Ambrosia",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "ameleis",
+      "nom": "AmeLeis",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "american-filament",
+      "nom": "American Filament",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "amolen",
+      "nom": "Amolen",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "anycubic",
+      "nom": "Anycubic",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "arianeplast",
+      "nom": "Arianeplast",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "artillery",
+      "nom": "Artillery",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "ataraxia-art",
+      "nom": "ATARAXIA ART",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "atomic-filament",
+      "nom": "Atomic Filament",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "aurapol",
+      "nom": "AURAPOL",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "azurefilm",
+      "nom": "AzureFilm",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "bambu-lab",
+      "nom": "Bambu Lab",
+      "alias": [
+        "Bambu",
+        "BambuLab"
+      ],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "bavaria-filaments",
+      "nom": "Bavaria Filaments",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "biqu",
+      "nom": "BIQU",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "buddy3d",
+      "nom": "Buddy3D",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "cai-lab",
+      "nom": "Cai Lab",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "cc3d",
+      "nom": "CC3D",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "chckx",
+      "nom": "CHCKX",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "cliever",
+      "nom": "Cliever",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "coex-3d",
+      "nom": "COEX 3D",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "colorfabb",
+      "nom": "colorFabb",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "cookiecad",
+      "nom": "Cookiecad",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "copymaster",
+      "nom": "Copymaster",
+      "alias": [
+        "Copymaster3D"
+      ],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "creality",
+      "nom": "Creality",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "dancyn-3d-prints",
+      "nom": "Dancyn 3D Prints",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "das-filament",
+      "nom": "Das Filament",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "deeplee",
+      "nom": "DeepLee",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "devil-design",
+      "nom": "Devil Design",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "dremel",
+      "nom": "Dremel",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "duramic-3d",
+      "nom": "DuramiC 3D",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "easyprint",
+      "nom": "EasyPrint",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "econofil",
+      "nom": "EconoFil",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "elegoo",
+      "nom": "ELEGOO",
+      "alias": [
+        "Elegoo"
+      ],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "eolas-prints",
+      "nom": "Eolas Prints",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "epax",
+      "nom": "EPAX",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "eryone",
+      "nom": "Eryone",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "esun-3d",
+      "nom": "eSUN 3D",
+      "alias": [
+        "eSUN"
+      ],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "eumakers",
+      "nom": "EUMAKERS",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "extrudr",
+      "nom": "extrudr",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "fiberlogy",
+      "nom": "Fiberlogy",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "fiberon",
+      "nom": "Fiberon",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "fiberthree",
+      "nom": "FiberThree",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "filacraft",
+      "nom": "Filacraft",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "filacube",
+      "nom": "FilaCube",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "filamentive",
+      "nom": "Filamentive",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "filamentpm",
+      "nom": "FilamentPM",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "filamentree",
+      "nom": "Filamentree",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "filamentworld",
+      "nom": "Filamentworld",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "filatech",
+      "nom": "Filatech",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "filkemp",
+      "nom": "Filkemp",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "fillamentum",
+      "nom": "Fillamentum",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "flashforge",
+      "nom": "FLASHFORGE",
+      "alias": [
+        "Flashforge"
+      ],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "formfutura",
+      "nom": "FormFutura",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "francofil",
+      "nom": "Francofil",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "fremover",
+      "nom": "Fremover",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "geeetech",
+      "nom": "Geeetech",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "giantarm",
+      "nom": "GIANTARM",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "gizmo-dorks",
+      "nom": "Gizmo Dorks",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "gst3d",
+      "nom": "GST3D",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "hatchbox",
+      "nom": "Hatchbox",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "hobby-lobby",
+      "nom": "Hobby Lobby",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "ic3d",
+      "nom": "IC3D",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "iemai",
+      "nom": "IEMAI",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "iiid-max",
+      "nom": "IIID MAX",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "inland",
+      "nom": "Inland",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "inslogic",
+      "nom": "Inslogic",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "isanmate",
+      "nom": "iSANMATE",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "jayo",
+      "nom": "JAYO",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "jessie",
+      "nom": "Jessie",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "kexcelled",
+      "nom": "kexcelled",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "kimya",
+      "nom": "Kimya",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "kingroon",
+      "nom": "Kingroon",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "kiwifil",
+      "nom": "KiwiFil",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "landu",
+      "nom": "Landu",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "layerworks-solutions",
+      "nom": "LayerWorks Solutions",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "ldo",
+      "nom": "LDO",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "lineboss-filament",
+      "nom": "LineBoss Filament",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "locyfens",
+      "nom": "LOCYFENS",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "lovoon",
+      "nom": "LOVOON",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "make-market",
+      "nom": "Make Market",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "marswork",
+      "nom": "MarsWork",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "matter3d-inc",
+      "nom": "Matter3D Inc",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "matterhackers",
+      "nom": "MatterHackers",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "mosaic",
+      "nom": "Mosaic",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "nebula",
+      "nom": "Nebula",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "nexaforge",
+      "nom": "Nexaforge",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "ninjatek",
+      "nom": "NinjaTek",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "nobufil",
+      "nom": "Nobufil",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "numakers",
+      "nom": "Numakers",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "overture",
+      "nom": "Overture",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "ovv3d",
+      "nom": "OVV3D",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "panchroma",
+      "nom": "Panchroma",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "paramount-3d",
+      "nom": "Paramount 3D",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "patron-eg",
+      "nom": "Patron EG",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "phrozen",
+      "nom": "Phrozen",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "polar-filament",
+      "nom": "Polar Filament",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "polyflex",
+      "nom": "PolyFlex",
+      "alias": [],
+      "statut": "gamme",
+      "source": "SimplyPrint",
+      "parentId": "polymaker"
+    },
+    {
+      "id": "polylite",
+      "nom": "PolyLite",
+      "alias": [],
+      "statut": "gamme",
+      "source": "SimplyPrint",
+      "parentId": "polymaker"
+    },
+    {
+      "id": "polymaker",
+      "nom": "Polymaker",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "polymide",
+      "nom": "PolyMide",
+      "alias": [],
+      "statut": "gamme",
+      "source": "SimplyPrint",
+      "parentId": "polymaker"
+    },
+    {
+      "id": "polysonic",
+      "nom": "PolySonic",
+      "alias": [],
+      "statut": "gamme",
+      "source": "SimplyPrint",
+      "parentId": "polymaker"
+    },
+    {
+      "id": "precision-3d-filament",
+      "nom": "Precision 3D Filament",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "primacreator",
+      "nom": "PrimaCreator",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "primaselect",
+      "nom": "PrimaSelect",
+      "alias": [],
+      "statut": "gamme",
+      "source": "SimplyPrint",
+      "parentId": "primacreator"
+    },
+    {
+      "id": "primavalue",
+      "nom": "PrimaValue",
+      "alias": [],
+      "statut": "gamme",
+      "source": "SimplyPrint",
+      "parentId": "primacreator"
+    },
+    {
+      "id": "print-with-smile",
+      "nom": "Print With Smile",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "printedsolid",
+      "nom": "PrintedSolid",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "professional-lab",
+      "nom": "Professional LAB",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "prografen",
+      "nom": "Prografen",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "proteor-print",
+      "nom": "Proteor Print",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "protopasta",
+      "nom": "Protopasta",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "prusament",
+      "nom": "Prusament",
+      "alias": [
+        "Prusa",
+        "Prusa Research"
+      ],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "push-plastic",
+      "nom": "Push Plastic",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "qidi-tech",
+      "nom": "QIDI Tech",
+      "alias": [
+        "QIDI"
+      ],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "recreus",
+      "nom": "Recreus",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "recyclingfabrik",
+      "nom": "RecyclingFabrik",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "renkforce",
+      "nom": "Renkforce",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "rosa3d-filaments",
+      "nom": "ROSA3D Filaments",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "rs-pro",
+      "nom": "RS PRO",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "sainsmart",
+      "nom": "SainSmart",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "sakata-3d",
+      "nom": "Sakata 3D",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "siddament",
+      "nom": "Siddament",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "siraya-tech",
+      "nom": "Siraya Tech",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "slic3d",
+      "nom": "Slic3D",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "smart-materials-3d",
+      "nom": "SMART MATERIALS 3D",
+      "alias": [
+        "Smart Materials"
+      ],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "smartprint",
+      "nom": "SmartPrint",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "snapmaker",
+      "nom": "Snapmaker",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "sovb-3d",
+      "nom": "SOVB 3D",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "spectrum",
+      "nom": "Spectrum",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "stronghero3d",
+      "nom": "StrongHero3D",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "sunlu",
+      "nom": "SUNLU",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "tecbears",
+      "nom": "TECBEARS",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "tectonic-3d",
+      "nom": "Tectonic 3D",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "teqstone",
+      "nom": "TEQStone",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "the-filament",
+      "nom": "The Filament",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "tinmorry",
+      "nom": "TINMORRY",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "unitak3d",
+      "nom": "UniTak3D",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "verbatim",
+      "nom": "Verbatim",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "voxel-pla",
+      "nom": "Voxel PLA",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "winkle",
+      "nom": "Winkle",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "xzn",
+      "nom": "XZN",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "yoopai",
+      "nom": "YooPai",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "yxpolyer",
+      "nom": "YXPOLYER",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "ziro-3d",
+      "nom": "ZIRO 3D",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "zyltech",
+      "nom": "Zyltech",
+      "alias": [],
+      "statut": "catalogue_initial",
+      "source": "SimplyPrint",
+      "parentId": null
+    },
+    {
+      "id": "3d-freunde",
+      "nom": "3D FREUNDE",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "3d4makers",
+      "nom": "3D4Makers",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "3dfilaments",
+      "nom": "3DFilaments",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "3dfils",
+      "nom": "3DFILS",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "3dhub",
+      "nom": "3DHUB",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "3dkordo",
+      "nom": "3DKordo",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "amoybaby",
+      "nom": "Amoybaby",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "aoseed",
+      "nom": "AOSEED",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "basicfil",
+      "nom": "BASICFIL",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "bedrock-3d",
+      "nom": "BEDROCK 3D",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "chitu-systems",
+      "nom": "Chitu Systems",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "clariant",
+      "nom": "Clariant",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "comgrow",
+      "nom": "Comgrow",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "conjure",
+      "nom": "Conjure",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "copper3d",
+      "nom": "Copper3D",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "cr-3d",
+      "nom": "CR-3D",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "dikale",
+      "nom": "dikale",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "dsm",
+      "nom": "DSM",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "eono",
+      "nom": "Eono",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "euroharry",
+      "nom": "euroharry",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "figutech",
+      "nom": "figutech",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "filabees",
+      "nom": "FilaBees",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "filaxix",
+      "nom": "Filaxix",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "filforme",
+      "nom": "FILFORME",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "fugacity",
+      "nom": "FugaCity",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "gembird",
+      "nom": "Gembird",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "getfort",
+      "nom": "getfort",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "gratkit",
+      "nom": "GratKit",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "handtmann",
+      "nom": "Handtmann",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "hp3df",
+      "nom": "HP3DF",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "iksytem",
+      "nom": "IKSYTEM",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "jectse",
+      "nom": "Jectse",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "kommerling",
+      "nom": "Kömmerling",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "lanbo",
+      "nom": "Lanbo",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "lay-filaments",
+      "nom": "Lay Filaments",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "lehvoss",
+      "nom": "Lehvoss",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "lovelegis",
+      "nom": "Lovelegis",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "lume",
+      "nom": "LUME",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "maertz",
+      "nom": "Maertz",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "maxfilament",
+      "nom": "MaxFilament",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "meltura",
+      "nom": "Meltura",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "mika3d",
+      "nom": "Mika3D",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "namvo",
+      "nom": "Namvo",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "nextshapes",
+      "nom": "NextShapes",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "nice-essentials",
+      "nom": "nice essentials",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "nilepolymers",
+      "nom": "NilePolymers",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "noctuo",
+      "nom": "Noctuo",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "olympfila",
+      "nom": "OLYMPfila",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "phaetus",
+      "nom": "Phaetus",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "pinball",
+      "nom": "PINBALL",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "plastink",
+      "nom": "Plastink",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "plexiwire",
+      "nom": "Plexiwire",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "pojecity",
+      "nom": "POJECITY",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "ppprint",
+      "nom": "PPprint",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "priline",
+      "nom": "PRILINE",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "printomax-3d",
+      "nom": "Printomax 3D",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "r3d",
+      "nom": "R3D",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "reprapper",
+      "nom": "RepRapper",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "shimmerfil",
+      "nom": "SHIMMERFIL",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "soleyin",
+      "nom": "Soleyin",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "solvay",
+      "nom": "Solvay",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "super-filament",
+      "nom": "super-filament",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "tarfuse",
+      "nom": "Tarfuse",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "tiertime",
+      "nom": "Tiertime",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "treed-filaments",
+      "nom": "TreeD Filaments",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "tronxy",
+      "nom": "TRONXY",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "ttyt3d",
+      "nom": "TTYT3D",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "unicofil",
+      "nom": "UniCoFil",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "velleman",
+      "nom": "Velleman",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "viviform",
+      "nom": "Viviform",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "walfront",
+      "nom": "Walfront",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "wisdream",
+      "nom": "WISDREAM",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "xtzl3d",
+      "nom": "XTZL3D",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "xvico",
+      "nom": "XVICO",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "yousu",
+      "nom": "Yousu",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "zamel",
+      "nom": "Zamel",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "zi-rui",
+      "nom": "Zi-Rui",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "zimple",
+      "nom": "Zimple",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    },
+    {
+      "id": "zortrax",
+      "nom": "Zortrax",
+      "alias": [],
+      "statut": "a_verifier",
+      "source": "SpoolFinder Amazon FR",
+      "parentId": null
+    }
+  ]
+}

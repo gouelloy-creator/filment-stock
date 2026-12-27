@@ -1,0 +1,379 @@
+{
+  "catalogue": "finitions",
+  "version": 1,
+  "dateSource": "2026-12-20",
+  "notes": [
+    "Finitions separees de la matiere (cahier section 10).",
+    "Les couleurs sont stockees en HEX ; le nom de couleur reste libre.",
+    "hexIndicatif des familles = teinte proposee par defaut, modifiable."
+  ],
+  "finitions": [
+    {
+      "id": "surface",
+      "nom": "Aspect de surface",
+      "valeurs": [
+        {
+          "id": "mat",
+          "nom": "Mat"
+        },
+        {
+          "id": "satin",
+          "nom": "Satin"
+        },
+        {
+          "id": "brillant",
+          "nom": "Brillant"
+        },
+        {
+          "id": "silk-soie",
+          "nom": "Silk / soie"
+        }
+      ]
+    },
+    {
+      "id": "metallique",
+      "nom": "Métallique",
+      "valeurs": [
+        {
+          "id": "aluminium",
+          "nom": "Aluminium"
+        },
+        {
+          "id": "acier",
+          "nom": "Acier"
+        },
+        {
+          "id": "cuivre",
+          "nom": "Cuivre"
+        },
+        {
+          "id": "bronze",
+          "nom": "Bronze"
+        },
+        {
+          "id": "or",
+          "nom": "Or"
+        },
+        {
+          "id": "chrome",
+          "nom": "Chrome"
+        }
+      ]
+    },
+    {
+      "id": "texture",
+      "nom": "Texture / minéral",
+      "valeurs": [
+        {
+          "id": "bois",
+          "nom": "Bois"
+        },
+        {
+          "id": "liege",
+          "nom": "Liège"
+        },
+        {
+          "id": "marbre",
+          "nom": "Marbre"
+        },
+        {
+          "id": "pierre",
+          "nom": "Pierre"
+        },
+        {
+          "id": "granit",
+          "nom": "Granit"
+        },
+        {
+          "id": "terrazzo",
+          "nom": "Terrazzo"
+        },
+        {
+          "id": "speckle",
+          "nom": "Speckle"
+        }
+      ]
+    },
+    {
+      "id": "lumineux",
+      "nom": "Effets lumineux",
+      "valeurs": [
+        {
+          "id": "paillete",
+          "nom": "Pailleté"
+        },
+        {
+          "id": "glitter",
+          "nom": "Glitter"
+        },
+        {
+          "id": "glow-phosphorescent",
+          "nom": "Glow (phosphorescent)"
+        },
+        {
+          "id": "fluorescent",
+          "nom": "Fluorescent"
+        },
+        {
+          "id": "reflechissant",
+          "nom": "Réfléchissant"
+        },
+        {
+          "id": "irise",
+          "nom": "Irisé"
+        }
+      ]
+    },
+    {
+      "id": "transparence",
+      "nom": "Transparence",
+      "valeurs": [
+        {
+          "id": "opaque",
+          "nom": "Opaque"
+        },
+        {
+          "id": "translucide",
+          "nom": "Translucide"
+        },
+        {
+          "id": "transparent",
+          "nom": "Transparent"
+        }
+      ]
+    },
+    {
+      "id": "changeante",
+      "nom": "Couleur changeante",
+      "valeurs": [
+        {
+          "id": "thermochromique",
+          "nom": "Thermochromique"
+        },
+        {
+          "id": "photochromique",
+          "nom": "Photochromique"
+        },
+        {
+          "id": "reactif-uv",
+          "nom": "Réactif UV"
+        }
+      ]
+    }
+  ],
+  "famillesCouleur": [
+    {
+      "id": "blanc",
+      "nom": "Blanc",
+      "hexIndicatif": "#FFFFFF"
+    },
+    {
+      "id": "noir",
+      "nom": "Noir",
+      "hexIndicatif": "#1A1A1A"
+    },
+    {
+      "id": "gris",
+      "nom": "Gris",
+      "hexIndicatif": "#8C8C8C"
+    },
+    {
+      "id": "rouge",
+      "nom": "Rouge",
+      "hexIndicatif": "#D62828"
+    },
+    {
+      "id": "rose",
+      "nom": "Rose",
+      "hexIndicatif": "#EA4DAB"
+    },
+    {
+      "id": "orange",
+      "nom": "Orange",
+      "hexIndicatif": "#F77F00"
+    },
+    {
+      "id": "jaune",
+      "nom": "Jaune",
+      "hexIndicatif": "#F4B942"
+    },
+    {
+      "id": "vert",
+      "nom": "Vert",
+      "hexIndicatif": "#18A978"
+    },
+    {
+      "id": "bleu",
+      "nom": "Bleu",
+      "hexIndicatif": "#347BE8"
+    },
+    {
+      "id": "violet",
+      "nom": "Violet",
+      "hexIndicatif": "#7949DF"
+    },
+    {
+      "id": "marron",
+      "nom": "Marron",
+      "hexIndicatif": "#7B4B2A"
+    },
+    {
+      "id": "naturel",
+      "nom": "Naturel",
+      "hexIndicatif": "#EFE6D2"
+    },
+    {
+      "id": "transparent",
+      "nom": "Transparent",
+      "hexIndicatif": "#DDEEF5"
+    },
+    {
+      "id": "argent",
+      "nom": "Argent",
+      "hexIndicatif": "#C0C0C0"
+    },
+    {
+      "id": "dore",
+      "nom": "Doré",
+      "hexIndicatif": "#D4AF37"
+    },
+    {
+      "id": "cuivre",
+      "nom": "Cuivre",
+      "hexIndicatif": "#B87333"
+    },
+    {
+      "id": "multicolore",
+      "nom": "Multicolore",
+      "hexIndicatif": null
+    }
+  ],
+  "paletteBase": [
+    {
+      "nom": "Violet",
+      "hex": "#7949DF",
+      "famille": "violet"
+    },
+    {
+      "nom": "Fuchsia",
+      "hex": "#EA4DAB",
+      "famille": "rose"
+    },
+    {
+      "nom": "Corail",
+      "hex": "#F36B78",
+      "famille": "rose"
+    },
+    {
+      "nom": "Turquoise",
+      "hex": "#11AFCB",
+      "famille": "bleu"
+    },
+    {
+      "nom": "Bleu",
+      "hex": "#347BE8",
+      "famille": "bleu"
+    },
+    {
+      "nom": "Jaune",
+      "hex": "#F4B942",
+      "famille": "jaune"
+    },
+    {
+      "nom": "Vert",
+      "hex": "#18A978",
+      "famille": "vert"
+    }
+  ],
+  "modesCouleur": [
+    {
+      "id": "unicolore",
+      "nom": "Unicolore",
+      "nbCouleurs": 1
+    },
+    {
+      "id": "bicolore",
+      "nom": "Bicolore",
+      "nbCouleurs": 2
+    },
+    {
+      "id": "tricolore",
+      "nom": "Tricolore",
+      "nbCouleurs": 3
+    },
+    {
+      "id": "arc-en-ciel",
+      "nom": "Arc-en-ciel",
+      "nbCouleurs": null
+    },
+    {
+      "id": "degrade",
+      "nom": "Dégradé",
+      "nbCouleurs": 2
+    },
+    {
+      "id": "marbre-paillete",
+      "nom": "Marbré / pailleté",
+      "nbCouleurs": 1
+    }
+  ],
+  "supportsBobine": [
+    {
+      "id": "plastique",
+      "nom": "Plastique"
+    },
+    {
+      "id": "carton",
+      "nom": "Carton"
+    },
+    {
+      "id": "reutilisable",
+      "nom": "Réutilisable"
+    },
+    {
+      "id": "refill-recharge",
+      "nom": "Refill / recharge"
+    },
+    {
+      "id": "sans-flasque",
+      "nom": "Sans flasque"
+    },
+    {
+      "id": "echantillon",
+      "nom": "Échantillon"
+    }
+  ],
+  "niveauxStock": [
+    {
+      "id": "pleine",
+      "nom": "Pleine",
+      "minG": 750,
+      "maxG": 1000
+    },
+    {
+      "id": "entamee",
+      "nom": "Entamée",
+      "minG": 350,
+      "maxG": 749
+    },
+    {
+      "id": "faible",
+      "nom": "Faible",
+      "minG": 100,
+      "maxG": 349
+    },
+    {
+      "id": "presque-vide",
+      "nom": "Presque vide",
+      "minG": 1,
+      "maxG": 99
+    },
+    {
+      "id": "vide",
+      "nom": "Vide",
+      "minG": 0,
+      "maxG": 0
+    }
+  ],
+  "seuilRachatParDefautG": 100
+}

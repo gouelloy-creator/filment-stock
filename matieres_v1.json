@@ -1,0 +1,621 @@
+{
+  "catalogue": "matières",
+  "version": 1,
+  "dateSource": "2026-12-20",
+  "notes": [
+    "Matiere de base, variante, renfort et finition sont quatre champs distincts.",
+    "compatKobraS1 est INDICATIF (cahier des charges, section 18) : la fiche exacte du filament fait foi.",
+    "Valeurs de compat : compatible, sous_conditions, non_compatible, a_eviter, a_verifier, deconseille, selon_profil.",
+    "avancee = true : matiere industrielle, a signaler comme avancee dans l'appli."
+  ],
+  "groupes": {
+    "courante": "Courantes et polyvalentes",
+    "flexible": "Flexibles",
+    "ingenierie": "Ingénierie",
+    "haute_performance": "Haute température / haute performance",
+    "support": "Supports solubles ou détachables"
+  },
+  "familles": [
+    {
+      "id": "pla",
+      "code": "PLA",
+      "nom": "PLA",
+      "groupe": "courante",
+      "variantes": [
+        "Basic",
+        "Standard",
+        "Pro",
+        "Tough",
+        "Plus",
+        "High Speed",
+        "Matte",
+        "Silk"
+      ],
+      "usage": "Décoration, prototypes, pièces simples.",
+      "avancee": false,
+      "sensibleHumidite": false,
+      "compatKobraS1": {
+        "machine": "compatible",
+        "acePro": "selon_profil",
+        "remarque": "Matière courante ; respecter la fiche de la référence."
+      }
+    },
+    {
+      "id": "petg",
+      "code": "PETG",
+      "nom": "PETG",
+      "groupe": "courante",
+      "variantes": [
+        "Standard",
+        "HF / High Speed",
+        "Tough",
+        "Translucide"
+      ],
+      "usage": "Pièces utilitaires, bonne résistance à l'humidité.",
+      "avancee": false,
+      "sensibleHumidite": false,
+      "compatKobraS1": {
+        "machine": "compatible",
+        "acePro": "selon_profil",
+        "remarque": "Vérifier température et séchage."
+      }
+    },
+    {
+      "id": "abs",
+      "code": "ABS",
+      "nom": "ABS",
+      "groupe": "courante",
+      "variantes": [
+        "ABS",
+        "ABS+",
+        "ABS Pro"
+      ],
+      "usage": "Pièces techniques, résistance thermique supérieure au PLA.",
+      "avancee": false,
+      "sensibleHumidite": false,
+      "compatKobraS1": {
+        "machine": "compatible",
+        "acePro": "selon_profil",
+        "remarque": "Impression en enceinte ; ventilation et consignes fabricant."
+      }
+    },
+    {
+      "id": "asa",
+      "code": "ASA",
+      "nom": "ASA",
+      "groupe": "courante",
+      "variantes": [
+        "ASA standard",
+        "ASA+"
+      ],
+      "usage": "Pièces extérieures et exposition UV.",
+      "avancee": false,
+      "sensibleHumidite": false,
+      "compatKobraS1": {
+        "machine": "compatible",
+        "acePro": "selon_profil",
+        "remarque": "Vérifier la fiche et les conditions d'impression."
+      }
+    },
+    {
+      "id": "pvb",
+      "code": "PVB",
+      "nom": "PVB",
+      "groupe": "courante",
+      "variantes": [
+        "PVB lissant à l'alcool",
+        "Translucide"
+      ],
+      "usage": "Pièces esthétiques et surfaces lissables.",
+      "avancee": false,
+      "sensibleHumidite": false,
+      "compatKobraS1": {
+        "machine": "a_verifier",
+        "acePro": "a_verifier",
+        "remarque": ""
+      }
+    },
+    {
+      "id": "hips",
+      "code": "HIPS",
+      "nom": "HIPS",
+      "groupe": "courante",
+      "variantes": [
+        "HIPS standard",
+        "Support"
+      ],
+      "usage": "Pièces techniques ou matériau de support selon la configuration.",
+      "avancee": false,
+      "sensibleHumidite": false,
+      "compatKobraS1": {
+        "machine": "a_verifier",
+        "acePro": "a_verifier",
+        "remarque": ""
+      }
+    },
+    {
+      "id": "cpe",
+      "code": "CPE",
+      "nom": "CPE / copolyesters",
+      "groupe": "courante",
+      "variantes": [
+        "CPE",
+        "CPE+",
+        "CPE HG"
+      ],
+      "usage": "Pièces resistantes et applications ciblées.",
+      "avancee": false,
+      "sensibleHumidite": false,
+      "compatKobraS1": {
+        "machine": "a_verifier",
+        "acePro": "a_verifier",
+        "remarque": ""
+      }
+    },
+    {
+      "id": "pctg",
+      "code": "PCTG",
+      "nom": "PCTG",
+      "groupe": "courante",
+      "variantes": [
+        "PCTG standard",
+        "Variantes renforcées"
+      ],
+      "usage": "Alternative copolyester avec résistance aux chocs.",
+      "avancee": false,
+      "sensibleHumidite": false,
+      "compatKobraS1": {
+        "machine": "a_verifier",
+        "acePro": "a_verifier",
+        "remarque": ""
+      }
+    },
+    {
+      "id": "tpu",
+      "code": "TPU",
+      "nom": "TPU",
+      "groupe": "flexible",
+      "variantes": [
+        "85A",
+        "90A",
+        "95A",
+        "98A"
+      ],
+      "usage": "Élastomère souple ; noter la dureté Shore A.",
+      "avancee": false,
+      "sensibleHumidite": true,
+      "compatKobraS1": {
+        "machine": "sous_conditions",
+        "acePro": "non_compatible",
+        "remarque": "Alimentation par support externe recommandée par Anycubic ; ne pas passer par l'ACE Pro."
+      }
+    },
+    {
+      "id": "tpe",
+      "code": "TPE",
+      "nom": "TPE",
+      "groupe": "flexible",
+      "variantes": [
+        "Souple",
+        "Semi-souple"
+      ],
+      "usage": "Famille d'élastomères thermoplastiques.",
+      "avancee": false,
+      "sensibleHumidite": true,
+      "compatKobraS1": {
+        "machine": "a_verifier",
+        "acePro": "a_eviter",
+        "remarque": "La notice déconseille l'ACE Pro pour les matières flexibles."
+      }
+    },
+    {
+      "id": "tpc",
+      "code": "TPC",
+      "nom": "TPC / copolyester élastomère",
+      "groupe": "flexible",
+      "variantes": [
+        "Grades flexibles spécialisés"
+      ],
+      "usage": "À distinguer du TPU.",
+      "avancee": false,
+      "sensibleHumidite": false,
+      "compatKobraS1": {
+        "machine": "a_verifier",
+        "acePro": "a_eviter",
+        "remarque": "Matière flexible : eviter l'ACE Pro."
+      }
+    },
+    {
+      "id": "pa",
+      "code": "PA",
+      "nom": "PA / Nylon",
+      "groupe": "ingenierie",
+      "variantes": [
+        "PA6",
+        "PA11",
+        "PA12",
+        "PA66",
+        "PA612"
+      ],
+      "usage": "Pièces mécaniques ; noter le grade exact.",
+      "avancee": false,
+      "sensibleHumidite": true,
+      "compatKobraS1": {
+        "machine": "sous_conditions",
+        "acePro": "a_verifier",
+        "remarque": "Vérifier température, grade exact, séchage et buse resistante si chargée."
+      }
+    },
+    {
+      "id": "pc",
+      "code": "PC",
+      "nom": "PC",
+      "groupe": "ingenierie",
+      "variantes": [
+        "PC"
+      ],
+      "usage": "Polycarbonate ; verifier les exigences machine.",
+      "avancee": false,
+      "sensibleHumidite": true,
+      "compatKobraS1": {
+        "machine": "sous_conditions",
+        "acePro": "a_verifier",
+        "remarque": "Vérifier température, grade exact et séchage."
+      }
+    },
+    {
+      "id": "pc-abs",
+      "code": "PC-ABS",
+      "nom": "PC-ABS",
+      "groupe": "ingenierie",
+      "variantes": [
+        "Différents grades et renforts"
+      ],
+      "usage": "Mélange technique, distinct du PC et de l'ABS.",
+      "avancee": false,
+      "sensibleHumidite": false,
+      "compatKobraS1": {
+        "machine": "sous_conditions",
+        "acePro": "a_verifier",
+        "remarque": "Vérifier température et grade exact."
+      }
+    },
+    {
+      "id": "pp",
+      "code": "PP",
+      "nom": "PP",
+      "groupe": "ingenierie",
+      "variantes": [
+        "PP standard",
+        "PP charge"
+      ],
+      "usage": "Polypropylène ; adhérence et warping à surveiller.",
+      "avancee": false,
+      "sensibleHumidite": false,
+      "compatKobraS1": {
+        "machine": "a_verifier",
+        "acePro": "a_verifier",
+        "remarque": ""
+      }
+    },
+    {
+      "id": "ppa",
+      "code": "PPA",
+      "nom": "PPA",
+      "groupe": "ingenierie",
+      "variantes": [
+        "PPA",
+        "PA aromatique"
+      ],
+      "usage": "Polyamide haute performance.",
+      "avancee": true,
+      "sensibleHumidite": true,
+      "compatKobraS1": {
+        "machine": "a_verifier",
+        "acePro": "a_verifier",
+        "remarque": ""
+      }
+    },
+    {
+      "id": "pom",
+      "code": "POM",
+      "nom": "POM",
+      "groupe": "ingenierie",
+      "variantes": [
+        "Acétal / polyoxyméthylène"
+      ],
+      "usage": "Très spécialisé ; compatibilite machine à confirmer.",
+      "avancee": true,
+      "sensibleHumidite": false,
+      "compatKobraS1": {
+        "machine": "a_verifier",
+        "acePro": "a_verifier",
+        "remarque": ""
+      }
+    },
+    {
+      "id": "pvdf",
+      "code": "PVDF",
+      "nom": "PVDF",
+      "groupe": "ingenierie",
+      "variantes": [
+        "PVDF"
+      ],
+      "usage": "Résistance chimique spécifique.",
+      "avancee": true,
+      "sensibleHumidite": false,
+      "compatKobraS1": {
+        "machine": "a_verifier",
+        "acePro": "a_verifier",
+        "remarque": ""
+      }
+    },
+    {
+      "id": "pps",
+      "code": "PPS",
+      "nom": "PPS",
+      "groupe": "ingenierie",
+      "variantes": [
+        "PPS",
+        "PPS renforcé"
+      ],
+      "usage": "Polymère haute performance.",
+      "avancee": true,
+      "sensibleHumidite": false,
+      "compatKobraS1": {
+        "machine": "a_verifier",
+        "acePro": "a_verifier",
+        "remarque": "Généralement hors profil standard."
+      }
+    },
+    {
+      "id": "pei",
+      "code": "PEI",
+      "nom": "PEI / ULTEM",
+      "groupe": "haute_performance",
+      "variantes": [
+        "PEI 9085",
+        "PEI 1010"
+      ],
+      "usage": "Catégorie avancée ; profil machine requis.",
+      "avancee": true,
+      "sensibleHumidite": false,
+      "compatKobraS1": {
+        "machine": "a_verifier",
+        "acePro": "a_verifier",
+        "remarque": "Généralement hors profil standard."
+      }
+    },
+    {
+      "id": "peek",
+      "code": "PEEK",
+      "nom": "PEEK",
+      "groupe": "haute_performance",
+      "variantes": [
+        "PEEK non chargé",
+        "PEEK-CF",
+        "PEEK-GF"
+      ],
+      "usage": "Matériau industriel.",
+      "avancee": true,
+      "sensibleHumidite": false,
+      "compatKobraS1": {
+        "machine": "a_verifier",
+        "acePro": "a_verifier",
+        "remarque": "Généralement hors profil standard."
+      }
+    },
+    {
+      "id": "pekk",
+      "code": "PEKK",
+      "nom": "PEKK",
+      "groupe": "haute_performance",
+      "variantes": [
+        "PEKK",
+        "Grades chargés"
+      ],
+      "usage": "Matériau industriel.",
+      "avancee": true,
+      "sensibleHumidite": false,
+      "compatKobraS1": {
+        "machine": "a_verifier",
+        "acePro": "a_verifier",
+        "remarque": "Généralement hors profil standard."
+      }
+    },
+    {
+      "id": "ppsu",
+      "code": "PPSU",
+      "nom": "PPSU / PSU / PES",
+      "groupe": "haute_performance",
+      "variantes": [
+        "PPSU",
+        "PSU",
+        "PES"
+      ],
+      "usage": "Famille spécialisée haute performance.",
+      "avancee": true,
+      "sensibleHumidite": false,
+      "compatKobraS1": {
+        "machine": "a_verifier",
+        "acePro": "a_verifier",
+        "remarque": "Généralement hors profil standard."
+      }
+    },
+    {
+      "id": "tpi",
+      "code": "TPI",
+      "nom": "TPI",
+      "groupe": "haute_performance",
+      "variantes": [
+        "Polyimide thermoplastique"
+      ],
+      "usage": "Rarement destiné aux imprimantes de bureau.",
+      "avancee": true,
+      "sensibleHumidite": false,
+      "compatKobraS1": {
+        "machine": "deconseille",
+        "acePro": "a_verifier",
+        "remarque": "Exigences au-delà d'une imprimante de bureau."
+      }
+    },
+    {
+      "id": "pva",
+      "code": "PVA",
+      "nom": "PVA / PVOH",
+      "groupe": "support",
+      "variantes": [
+        "Selon fabricant"
+      ],
+      "usage": "Supports solubles dans l'eau.",
+      "avancee": false,
+      "sensibleHumidite": true,
+      "compatKobraS1": {
+        "machine": "a_verifier",
+        "acePro": "a_eviter",
+        "remarque": "Matière absorbante : la notice déconseille l'ACE Pro."
+      }
+    },
+    {
+      "id": "bvoh",
+      "code": "BVOH",
+      "nom": "BVOH",
+      "groupe": "support",
+      "variantes": [
+        "BVOH"
+      ],
+      "usage": "Support soluble dans l'eau.",
+      "avancee": false,
+      "sensibleHumidite": true,
+      "compatKobraS1": {
+        "machine": "a_verifier",
+        "acePro": "a_eviter",
+        "remarque": "Matière absorbante : eviter l'ACE Pro."
+      }
+    },
+    {
+      "id": "breakaway",
+      "code": "BREAKAWAY",
+      "nom": "Breakaway",
+      "groupe": "support",
+      "variantes": [
+        "Breakaway"
+      ],
+      "usage": "Support détachable, non soluble.",
+      "avancee": false,
+      "sensibleHumidite": false,
+      "compatKobraS1": {
+        "machine": "a_verifier",
+        "acePro": "a_verifier",
+        "remarque": ""
+      }
+    },
+    {
+      "id": "support",
+      "code": "SUPPORT",
+      "nom": "Support dedie",
+      "groupe": "support",
+      "variantes": [
+        "Formulation propriétaire"
+      ],
+      "usage": "Interface spécifique à un matériau.",
+      "avancee": false,
+      "sensibleHumidite": false,
+      "compatKobraS1": {
+        "machine": "a_verifier",
+        "acePro": "a_verifier",
+        "remarque": ""
+      }
+    }
+  ],
+  "renforts": [
+    {
+      "id": "cf",
+      "code": "CF",
+      "nom": "Fibre de carbone",
+      "exemples": [
+        "PLA-CF",
+        "PETG-CF",
+        "PA-CF",
+        "PC-CF"
+      ],
+      "abrasif": true
+    },
+    {
+      "id": "gf",
+      "code": "GF",
+      "nom": "Fibre de verre",
+      "exemples": [
+        "PA-GF",
+        "PETG-GF",
+        "PP-GF"
+      ],
+      "abrasif": true
+    },
+    {
+      "id": "af",
+      "code": "AF",
+      "nom": "Fibre d'aramide",
+      "exemples": [
+        "PA-AF"
+      ],
+      "abrasif": true
+    },
+    {
+      "id": "metal",
+      "code": "Metal",
+      "nom": "Poudre métallique",
+      "exemples": [
+        "Cuivre",
+        "Bronze",
+        "Acier",
+        "Laiton"
+      ],
+      "abrasif": true
+    },
+    {
+      "id": "bois",
+      "code": "Bois",
+      "nom": "Bois / liège",
+      "exemples": [
+        "PLA bois",
+        "PLA liège"
+      ],
+      "abrasif": false
+    },
+    {
+      "id": "mineral",
+      "code": "Mineral",
+      "nom": "Minéral / pierre / céramique",
+      "exemples": [
+        "Marbre",
+        "Pierre",
+        "Craie",
+        "Céramique"
+      ],
+      "abrasif": true
+    },
+    {
+      "id": "graphite",
+      "code": "Graphite",
+      "nom": "Carbone / graphite (conducteur ou ESD)",
+      "exemples": [
+        "Conducteur",
+        "Dissipatif"
+      ],
+      "abrasif": true
+    }
+  ],
+  "proprietesSpeciales": [
+    "Phosphorescent",
+    "Conducteur / ESD / antistatique",
+    "Magnétique",
+    "Ignifugé (FR)",
+    "Moussant / léger (LW, Aero)",
+    "Thermochromique",
+    "Photochromique",
+    "Réactif UV / fluorescent",
+    "Réfléchissant / pailleté / irisé",
+    "Recyclé / biosourcé"
+  ]
+}
